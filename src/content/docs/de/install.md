@@ -77,7 +77,7 @@ nabsctl up
 `up` lädt die in `images.lock` festgelegten Images, startet den Kern und wartet, bis jede Zustandsprüfung besteht (bis zu 600 Sekunden; änderbar mit `--wait-timeout`). Der erste Lauf dauert einige Minuten.
 
 ```text
-NABS is running at https://nabs.localhost
+Not Another Business System is running at https://nabs.localhost
 Sign in as admin; the first-login password is in /srv/platform/.nabs/stack/admin-password (Keycloak asks you to replace it).
 To avoid browser warnings, trust /srv/platform/.nabs/stack/tls/ca.pem.
 ```
