@@ -19,19 +19,19 @@ You install and operate it with `nabsctl`, the command-line tool from the [platf
 
 The **core** always runs. **Profiles** add business areas when you need them.
 
-| Area            | Services                                                                          | Started by                |
-| --------------- | --------------------------------------------------------------------------------- | ------------------------- |
-| Entry point     | TLS proxy for the Workspace and a separate administration port                    | core                      |
-| Sign-in         | Identity service with its own database                                            | core                      |
-| Data and events | One database per service and a shared event broker                                | core                      |
-| Master data     | Articles, partners and article images                                             | core                      |
-| Documents       | Document upload and download, stored in a built-in S3-compatible object store     | core                      |
-| Assistant       | Registry with a model gateway; a built-in test model until you connect a real one | core                      |
-| Sales           | Quotations and orders                                                             | `--profile sales`         |
-| Purchasing      | Purchase proposals, purchase orders and supplier quotes                           | `--profile purchasing`    |
-| Inventory       | Stock, reservations, goods receipts and shipments                                 | `--profile inventory`     |
-| Manufacturing   | Articles, bills of materials and production runs                                  | `--profile manufacturing` |
-| Diagnostics     | Health and runtime information for administrators                                 | `--profile diagnostics`   |
+| Area            | Services                                                                                                  | Started by                |
+| --------------- | --------------------------------------------------------------------------------------------------------- | ------------------------- |
+| Entry point     | TLS proxy for the Workspace and a separate administration port                                            | core                      |
+| Sign-in         | Identity service with its own database                                                                    | core                      |
+| Data and events | One database per service and a shared event broker                                                        | core                      |
+| Master data     | Articles, partners and article images                                                                     | core                      |
+| Documents       | Document upload and download, stored in a built-in S3-compatible object store; incoming and outgoing mail | core                      |
+| Assistant       | Registry with a model gateway; a built-in test model until you connect a real one                         | core                      |
+| Sales           | Quotations, orders, invoices and payments                                                                 | `--profile sales`         |
+| Purchasing      | Purchase proposals, purchase orders, supplier quotes and supplier invoices                                | `--profile purchasing`    |
+| Inventory       | Stock, reservations, goods receipts and shipments                                                         | `--profile inventory`     |
+| Manufacturing   | Articles, bills of materials and production runs                                                          | `--profile manufacturing` |
+| Diagnostics     | Health and runtime information for administrators                                                         | `--profile diagnostics`   |
 
 `--profile all` selects every profile. Only the proxy publishes ports on the host.
 
