@@ -19,19 +19,19 @@ Installiert und betrieben wird es mit `nabsctl`, dem Kommandozeilenwerkzeug aus 
 
 Der **Kern** läuft immer. **Profile** fügen Geschäftsbereiche hinzu, wenn du sie brauchst.
 
-| Bereich           | Dienste                                                                                          | Gestartet durch           |
-| ----------------- | ------------------------------------------------------------------------------------------------ | ------------------------- |
-| Zugang            | TLS-Proxy für den Workspace und ein eigener Port für die Verwaltung                              | Kern                      |
-| Anmeldung         | Identitätsdienst mit eigener Datenbank                                                           | Kern                      |
-| Daten, Ereignisse | Eine Datenbank je Dienst und ein gemeinsamer Nachrichtendienst                                   | Kern                      |
-| Stammdaten        | Artikel, Partner und Artikelbilder                                                               | Kern                      |
-| Dokumente         | Hoch- und Herunterladen von Dokumenten, gespeichert in einem eingebauten S3-kompatiblen Speicher | Kern                      |
-| Assistent         | Registry mit einem Modell-Gateway; ein eingebautes Testmodell, bis du ein echtes anbindest       | Kern                      |
-| Verkauf           | Angebote und Aufträge                                                                            | `--profile sales`         |
-| Einkauf           | Bestellvorschläge, Bestellungen und Lieferantenangebote                                          | `--profile purchasing`    |
-| Lager             | Bestand, Reservierungen, Wareneingänge und Lieferungen                                           | `--profile inventory`     |
-| Fertigung         | Artikel, Stücklisten und Fertigungsläufe                                                         | `--profile manufacturing` |
-| Diagnose          | Zustands- und Laufzeitinformationen für Administratoren                                          | `--profile diagnostics`   |
+| Bereich           | Dienste                                                                                                                    | Gestartet durch           |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| Zugang            | TLS-Proxy für den Workspace und ein eigener Port für die Verwaltung                                                        | Kern                      |
+| Anmeldung         | Identitätsdienst mit eigener Datenbank                                                                                     | Kern                      |
+| Daten, Ereignisse | Eine Datenbank je Dienst und ein gemeinsamer Nachrichtendienst                                                             | Kern                      |
+| Stammdaten        | Artikel, Partner und Artikelbilder                                                                                         | Kern                      |
+| Dokumente         | Hoch- und Herunterladen von Dokumenten, gespeichert in einem eingebauten S3-kompatiblen Speicher; ein- und ausgehende Mail | Kern                      |
+| Assistent         | Registry mit einem Modell-Gateway; ein eingebautes Testmodell, bis du ein echtes anbindest                                 | Kern                      |
+| Verkauf           | Angebote, Aufträge, Rechnungen und Zahlungen                                                                               | `--profile sales`         |
+| Einkauf           | Bestellvorschläge, Bestellungen, Lieferantenangebote und Lieferantenrechnungen                                             | `--profile purchasing`    |
+| Lager             | Bestand, Reservierungen, Wareneingänge und Lieferungen                                                                     | `--profile inventory`     |
+| Fertigung         | Artikel, Stücklisten und Fertigungsläufe                                                                                   | `--profile manufacturing` |
+| Diagnose          | Zustands- und Laufzeitinformationen für Administratoren                                                                    | `--profile diagnostics`   |
 
 `--profile all` wählt alle Profile. Nur der Proxy veröffentlicht Ports auf dem Host.
 
