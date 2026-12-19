@@ -235,7 +235,7 @@
   "principle.modules": "Modularität · Fachregeln gehören zum jeweiligen Dienst.",
   "principle.language": "Internationalisierung · Sprache von fachlicher Identität trennen.",
   "principle.industry": "Branchenneutrale Modelle · gemeinsame Konzepte erweitern.",
-  "principle.api": "Offene APIs · Verträge veröffentlichen und prüfen.",
+  "principle.api": "API first · alles, was die Oberfläche und der Assistent können, geht über dieselbe veröffentlichte Schnittstelle.",
   "principle.agents": "Assistent zuerst · er nutzt dieselben autorisierten Befehle und fragt, bevor er Daten ändert.",
   "principle.extensions": "Erweiterbarkeit · Schnittstellen statt Datenbankzugriff nutzen.",
   "stack.heading": "Technologie-Stack",

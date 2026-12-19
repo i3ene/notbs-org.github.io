@@ -235,7 +235,7 @@
   "principle.modules": "Modular architecture · let each service own its rules.",
   "principle.language": "Internationalization · separate language from business identity.",
   "principle.industry": "Industry-neutral models · extend shared concepts.",
-  "principle.api": "Open APIs · publish and validate service contracts.",
+  "principle.api": "API first · everything the Workspace and the assistant can do goes through the same published API.",
   "principle.agents": "Assistant first · it uses the same authorized commands and asks before changing data.",
   "principle.extensions": "Extensibility · integrate through interfaces, not database access.",
   "stack.heading": "Technology stack",
