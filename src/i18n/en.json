@@ -531,5 +531,8 @@
   "origin.manifest": "Our manifesto",
   "work.series.label": "Contract manufacturing",
   "work.series.question": "What can I tell the customer about their batch?",
-  "work.series.text": "The customer calls about a batch of 500 parts. You find the order in production on the Kanban board. Open the order file to check the last agreed date and the email that confirms it."
+  "work.series.text": "The customer calls about a batch of 500 parts. You find the order in production on the Kanban board. Open the order file to check the last agreed date and the email that confirms it.",
+  "nav.manifest": "Manifesto",
+  "manifest.title": "We build products. We cut red tape.",
+  "manifest.intro": "Why a handful of engineers from machine building started Not Another Business System, and the ten points we want to be held to."
 }

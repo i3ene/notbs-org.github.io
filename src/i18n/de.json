@@ -531,5 +531,8 @@
   "origin.manifest": "Unser Manifest",
   "work.series.label": "Lohnfertigung",
   "work.series.question": "Was sage ich dem Kunden zu seinem Los?",
-  "work.series.text": "Der Kunde ruft wegen seiner 500 Teile an. Auf dem Kanban-Board findest du den Auftrag in der Fertigung. In der Auftragsakte siehst du, welchen Termin ihr zuletzt vereinbart habt und welche Mail dazu gehört."
+  "work.series.text": "Der Kunde ruft wegen seiner 500 Teile an. Auf dem Kanban-Board findest du den Auftrag in der Fertigung. In der Auftragsakte siehst du, welchen Termin ihr zuletzt vereinbart habt und welche Mail dazu gehört.",
+  "nav.manifest": "Manifest",
+  "manifest.title": "Wir bauen Produkte. Keine Bürokratie.",
+  "manifest.intro": "Warum ein paar Ingenieure aus dem Maschinenbau Not Another Business System begonnen haben und an welchen zehn Punkten wir uns messen lassen."
 }

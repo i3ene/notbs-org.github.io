@@ -197,6 +197,12 @@ const schema = article
           <summary>{t("nav.product")}</summary>
           <div>
             <a href={path(locale, "home") + "#story"}>{t("origin.label")}</a>
+            <a
+              href={path(locale, "manifest")}
+              aria-current={page === "manifest" ? "page" : undefined}
+            >
+              {t("nav.manifest")}
+            </a>
             {(["vision", "architecture", "industries", "roadmap"] as const).map(
               (p) => (
                 <a

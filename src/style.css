@@ -516,6 +516,12 @@ nav a.header-cta {
   max-width: none;
   margin-block-start: 0.5rem;
 }
+.manifesto > * + * {
+  margin-block-start: 1em;
+}
+.manifesto > h2 {
+  margin-block-start: 2rem;
+}
 .article pre {
   overflow: auto;
   padding: 1rem;
