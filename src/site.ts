@@ -18,6 +18,7 @@ export const pages = [
   "contribute",
   "development",
   "devlog",
+  "manifest",
 ] as const;
 export type Page = (typeof pages)[number];
 export const path = (l: Locale, p: Page) =>

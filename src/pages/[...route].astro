@@ -11,6 +11,8 @@ import ProductFlow from "../components/ProductFlow.astro";
 import ProductTour from "../components/ProductTour.astro";
 import CardIcon from "../components/CardIcon.astro";
 import { Picture } from "astro:assets";
+import { Content as ManifestDe } from "../manifest/de.md";
+import { Content as ManifestEn } from "../manifest/en.md";
 import orderFileHero from "../assets/screens/order-file-hero.webp";
 import orderFileHeroDe from "../assets/screens/de/order-file-hero.webp";
 import orderBoard from "../assets/screens/order-board.webp";
@@ -89,8 +91,15 @@ const t = (key: string) => translate(locale, key);
 const group = (g: string) =>
   Object.keys(catalogs.en).filter((key) => key.startsWith(`${g}.`));
 const home = page === "home";
+const manifest = page === "manifest";
 const title = t(
-  home ? "hero" : page === "contribute" ? "founding.title" : `nav.${page}`,
+  home
+    ? "hero"
+    : page === "contribute"
+      ? "founding.title"
+      : manifest
+        ? "manifest.title"
+        : `nav.${page}`,
 );
 const intro = t(
   home ? "subtitle" : page === "roadmap" ? "roadintro" : `${page}.intro`,
@@ -102,7 +111,13 @@ const cases = {
 } as const;
 const examples = Object.keys(cases) as (keyof typeof cases)[];
 const example = examples.find((key) => key === page);
-const searchTitle = "seo." + page in catalogs.en ? t("seo." + page) : title;
+const searchTitle =
+  "seo." + page in catalogs.en
+    ? t("seo." + page)
+    : manifest
+      ? t("nav.manifest")
+      : title;
+const Manifest = locale === "de" ? ManifestDe : ManifestEn;
 const german = locale === "de";
 const heroShot = german ? orderFileHeroDe : orderFileHero;
 const boardShot = german ? orderBoardDe : orderBoard;
@@ -140,11 +155,12 @@ const knowledge = {
     <section class:list={["hero", { home }]}>
       <div>
         {home && <p class="eyebrow">{t("story.eyebrow")}</p>}
+        {manifest && <p class="eyebrow">{t("origin.manifest")}</p>}
         <h1>
           {title}
           {home && <span class="punch">{t("origin.punch")}</span>}
         </h1>
-        <p class="lead">{home ? t("story.lead") : intro}</p>
+        {!manifest && <p class="lead">{home ? t("story.lead") : intro}</p>}
         {home && (
           <>
             <a class="free-badge" href="#free-forever">
@@ -233,16 +249,7 @@ const knowledge = {
             <h2 id="origin-title">{t("origin.title")}</h2>
             <p>{t("origin.start")}</p>
             <p>{t("origin.end")}</p>
-            <a
-              href={
-                organization +
-                "/.github/blob/main/MANIFESTO" +
-                (german ? "" : ".en") +
-                ".md"
-              }
-            >
-              {t("origin.manifest")} ↗
-            </a>
+            <a href={path(locale, "manifest")}>{t("origin.manifest")} →</a>
             <a href={path(locale, "contribute")}>{t("join")} →</a>
           </div>
         </section>
@@ -411,6 +418,11 @@ const knowledge = {
       </>
     )}
 
+    {manifest && (
+      <article class="article manifesto">
+        <Manifest />
+      </article>
+    )}
     {page === "vision" && (
       <>
         <AnswerFirst {locale} />

@@ -29,6 +29,7 @@ try {
     for (const route of [
       "/",
       "/vision/",
+      "/manifest/",
       "/industries/",
       "/machine-building/",
       "/manufacturing/",
