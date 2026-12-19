@@ -1,4 +1,4 @@
-# NABS website
+# Not Another Business System website
 
 Static project website and [English and German guides](https://notbs.org/docs/).
 
