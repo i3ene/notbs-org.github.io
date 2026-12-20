@@ -1,0 +1,7 @@
+---
+import Legacy from "../../../../components/Legacy.astro";
+import { apiPaths } from "../../../../api";
+export const getStaticPaths = () => apiPaths("de");
+---
+
+<Legacy />

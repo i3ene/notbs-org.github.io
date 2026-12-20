@@ -1,0 +1,307 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import {
+  apiPath,
+  commit,
+  contracts,
+  prose,
+  Renderer,
+  services,
+  source,
+  type Service,
+} from "../api";
+import { guidePath } from "../docs";
+import { path, translate, type Locale } from "../site";
+import "../docs.css";
+
+interface Props {
+  locale: Locale;
+  service?: Service;
+}
+const { locale, service } = Astro.props;
+const t = (key: string) => translate(locale, key);
+const name = (s: Service) => t(`api.service.${s}`);
+const title = service ? `${name(service)} · ${t("api.title")}` : t("api.title");
+const description = service
+  ? t(`api.service.${service}.intro`)
+  : t("api.intro");
+const shown = contracts.filter((c) => c.service === service);
+const render = new Renderer(locale, service ?? services[0], {
+  required: t("api.required"),
+  oneOf: t("api.oneOf"),
+});
+const points = [
+  "address",
+  "token",
+  "scope",
+  "errors",
+  "numbers",
+  "commands",
+  "language",
+  "versions",
+];
+const count = (s: Service) =>
+  contracts
+    .filter((c) => c.service === s)
+    .reduce((sum, c) => sum + c.operations.length, 0);
+const example = `curl https://erp.example.test/v1/sales/quotations \\
+  -H "Authorization: Bearer $TOKEN" \\
+  -H "X-Nabs-Tenant: 00000000-0000-4000-8000-000000000001" \\
+  -H "X-Nabs-Organization: 00000000-0000-4000-8000-000000000002" \\
+  -H "Accept-Language: ${locale}"`;
+const heading = (c: (typeof contracts)[number]) => `${c.major} · ${c.title}`;
+// Starlight prefixes sidebar links with the active locale.
+const sidebar = [
+  { label: t("docs.title"), link: guidePath("de", "") },
+  {
+    label: t("api.title"),
+    items: [
+      { label: t("api.how"), link: apiPath("de") },
+      ...services.map((s) => ({ label: name(s), link: apiPath("de", s) })),
+    ],
+  },
+  { label: t("nav.roadmap"), link: path("de", "roadmap") },
+];
+const head = [
+  {
+    tag: "title",
+    content: `${title} | Not Another Business System`,
+  },
+  { tag: "link", attrs: { rel: "stylesheet", href: "/brand/tokens.css" } },
+  {
+    tag: "meta",
+    attrs: {
+      property: "og:image",
+      content: new URL("/brand/community-social.png", Astro.site).href,
+    },
+  },
+  {
+    tag: "script",
+    attrs: { type: "application/ld+json" },
+    content: JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      inLanguage: locale,
+    }),
+  },
+];
+const headings = service
+  ? shown.map((c) => ({ depth: 2, slug: c.id, text: heading(c) }))
+  : [
+      { depth: 2, slug: "how", text: t("api.how") },
+      { depth: 2, slug: "services", text: t("api.services") },
+    ];
+const commitLink = `<a href="${source.replace(/blob\/[^/]+\/$/, `tree/${commit}/contracts/openapi`)}"><code>${commit.slice(0, 7)}</code></a>`;
+---
+
+<StarlightPage
+  frontmatter={{ title, description, head }}
+  sidebar={sidebar}
+  headings={headings}
+>
+  <p>{description}</p>
+  {service ? (
+    <>
+      <p class="api-note">
+        {t("api.english")}{" "}
+        <Fragment set:html={`${t("api.source")} ${commitLink}.`} />
+      </p>
+      {shown.map((c) => (
+        <section class="api-contract">
+          <h2 id={c.id}>{heading(c)}</h2>
+          <p class="api-note">
+            {t("api.contract")}{" "}
+            <a href={source + c.file}>
+              <code>{c.file.replace(/^.*\//, "")}</code>
+            </a>{" "}
+            · {c.spec.info?.version}
+          </p>
+          {c.spec.info?.description && (
+            <p set:html={prose(c.spec.info.description)} />
+          )}
+          {c.operations.map((op) => (
+            <section class="api-op" id={`${c.id}-${op.id}`}>
+              <h3>
+                <span class={`api-method api-${op.method.toLowerCase()}`}>
+                  {op.method}
+                </span>{" "}
+                <code>{op.route}</code>
+                {op.deprecated && (
+                  <span class="api-required"> {t("api.deprecated")}</span>
+                )}
+              </h3>
+              {op.summary && (
+                <p>
+                  <strong>{op.summary}</strong>
+                </p>
+              )}
+              {op.description && <p set:html={prose(op.description)} />}
+              {op.parameters.length > 0 && (
+                <>
+                  <h4>{t("api.parameters")}</h4>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>{t("api.name")}</th>
+                        <th>{t("api.in")}</th>
+                        <th>{t("api.type")}</th>
+                        <th>{t("api.description")}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {op.parameters.map((p) => (
+                        <tr>
+                          <td>
+                            <code>{p.name}</code>
+                            {p.required && (
+                              <span class="api-required">
+                                {" "}
+                                {t("api.required")}
+                              </span>
+                            )}
+                          </td>
+                          <td>{p.in}</td>
+                          <td
+                            set:html={render.type(p._file ?? c.file, p.schema)}
+                          />
+                          <td set:html={prose(p.description ?? "")} />
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </>
+              )}
+              {op.body && (
+                <>
+                  <h4>
+                    {t("api.body")}
+                    {!op.body.required && ` (${t("api.optional")})`}
+                  </h4>
+                  {op.body.description && (
+                    <p set:html={prose(op.body.description)} />
+                  )}
+                  {Object.entries(op.body.content ?? {}).map(
+                    ([media, value]: [string, any]) => (
+                      <div
+                        set:html={`<p><code>${prose(media)}</code> ${render.type(op.body._file ?? c.file, value.schema)}</p>${render.fields(op.body._file ?? c.file, value.schema)}`}
+                      />
+                    ),
+                  )}
+                </>
+              )}
+              <h4>{t("api.responses")}</h4>
+              <ul class="api-responses">
+                {op.responses.map((r) => (
+                  <li>
+                    <code>{r.status}</code>{" "}
+                    <span set:html={prose(r.description ?? "")} />
+                    {Object.entries(r.content ?? {}).map(
+                      ([media, value]: [string, any]) => (
+                        <div
+                          set:html={`<code>${prose(media)}</code> ${render.type(r._file ?? c.file, value.schema)}${render.fields(r._file ?? c.file, value.schema)}`}
+                        />
+                      ),
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+          {c.schemas.length > 0 && (
+            <>
+              <h3 id={`${c.id}-schemas`}>
+                {t("api.schemas")} · {c.major}
+              </h3>
+              {c.schemas.map(([schema, value]) => (
+                <div class="api-schema" id={render.anchor(c.file, schema)}>
+                  <p
+                    set:html={`<code><strong>${prose(schema)}</strong></code> ${render.type(c.file, value)}${value.description ? ` — ${prose(value.description)}` : ""}`}
+                  />
+                  <Fragment set:html={render.fields(c.file, value)} />
+                </div>
+              ))}
+            </>
+          )}
+        </section>
+      ))}
+    </>
+  ) : (
+    <>
+      <h2 id="how">{t("api.how")}</h2>
+      {points.map((point) => (
+        <>
+          <h3>{t(`api.${point}.title`)}</h3>
+          <p set:html={prose(t(`api.${point}.text`))} />
+        </>
+      ))}
+      <p>{t("api.example")}</p>
+      <pre><code>{example}</code></pre>
+      <h2 id="services">{t("api.services")}</h2>
+      <ul>
+        {services.map((s) => (
+          <li>
+            <a href={apiPath(locale, s)}>{name(s)}</a> —{" "}
+            {t(`api.service.${s}.intro`)} ({count(s)} {t("api.endpoints")})
+          </li>
+        ))}
+      </ul>
+      <p class="api-note" set:html={`${t("api.source")} ${commitLink}.`} />
+    </>
+  )}
+</StarlightPage>
+<style>
+  .api-note {
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm);
+  }
+  .api-contract {
+    margin-block: 3rem;
+  }
+  .api-op {
+    border-block-start: 1px solid var(--sl-color-gray-5);
+    padding-block-start: 1rem;
+    margin-block-start: 2rem;
+  }
+  .api-op h3 {
+    font-size: var(--sl-text-lg);
+    overflow-wrap: anywhere;
+  }
+  .api-op h4 {
+    font-size: var(--sl-text-base);
+  }
+  .api-method {
+    display: inline-block;
+    min-inline-size: 4.5em;
+    padding: 0.1em 0.4em;
+    border: 1px solid currentColor;
+    border-radius: 0.25rem;
+    font-family: var(--sl-font-mono);
+    font-size: var(--sl-text-sm);
+    text-align: center;
+  }
+  .api-op :global(.api-required) {
+    font-size: var(--sl-text-xs);
+    text-transform: uppercase;
+    color: var(--sl-color-text-accent);
+  }
+  .api-op :global(.api-limits),
+  .api-schema :global(.api-limits) {
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-xs);
+    overflow-wrap: anywhere;
+  }
+  .api-contract :global(.api-fields) {
+    margin-block-start: 0.25rem;
+  }
+  .api-responses {
+    padding-inline-start: 1rem;
+  }
+  .api-schema {
+    margin-block: 1rem;
+  }
+  .api-schema :global(.api-required) {
+    font-size: var(--sl-text-xs);
+    text-transform: uppercase;
+    color: var(--sl-color-text-accent);
+  }
+</style>

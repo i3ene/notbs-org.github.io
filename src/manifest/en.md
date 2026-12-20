@@ -19,7 +19,7 @@ good products again. And time to try the idea that got lost in the last meeting.
 ## What to hold us to
 
 1. **Put the product first.** How will adding this step help the customer?
-2. **Keep it simple (KISS).** Before automating a step, see if we can drop it altogether. API first: everything the Workspace and the assistant can do goes through the same published API – for your own tools too.
+2. **Keep it simple (KISS).** Before automating a step, see if we can drop it altogether. API first: everything the Workspace and the assistant can do goes through the same [published API](/en/docs/api/) – for your own tools too.
 3. **People decide.** The assistant explains its proposal. The person responsible needs permission and confirms the change.
 4. **Enter it once. Use it wherever it matters.** Record a revised delivery date on the purchase order. Show it to assembly and sales where they need it.
 5. **Hand off routine work.** Software can compare dates. People handle exceptions.

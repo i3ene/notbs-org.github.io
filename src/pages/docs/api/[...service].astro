@@ -1,0 +1,7 @@
+---
+import ApiPage from "../../../components/ApiPage.astro";
+import { apiPaths } from "../../../api";
+export const getStaticPaths = () => apiPaths("de");
+---
+
+<ApiPage {...Astro.props} />

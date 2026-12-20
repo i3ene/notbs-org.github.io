@@ -31,6 +31,10 @@ GITHUB_SNAPSHOT=tests/fixtures/github.json npm run build && npm run links
 
 Edit both [guide collections](src/content/docs/) together. Keep `translationKey` and `slug` aligned. English (`src/i18n/en.json`) is the source catalog; every other catalog in `src/i18n/` must have the same keys. Register new locales in `src/site.ts`. The roadmap page summarizes [ROADMAP.md](https://github.com/notbs-org/core/blob/main/ROADMAP.md) in the application repository.
 
+## API reference
+
+`/docs/api/` is rendered from the OpenAPI contracts in [core](https://github.com/notbs-org/core/tree/main/contracts/openapi) (files with `preview` in the name are left out). Main builds fetch them first; pull requests use the copy in `src/api/contracts.json`. Refresh that copy with `npm run api:refresh` (`CORE_REF=<commit>` pins a revision). A contract without a page in `src/api.ts` fails the build.
+
 ## Publishing a handbook release
 
 Check the Platform tag's `images.lock` against the service and Workspace revisions. Append the tag to [the release list](src/docs.ts) in the same change. The undated guides are the first edition. Put new or changed pages under `{en,de}/YYYY.MM.DD.N/` with the same translation key for revisions. Unchanged pages carry forward. `/docs/` and `/de/docs/` show the newest published edition; a release after `docs/` pins it.
