@@ -553,7 +553,7 @@
   "api.language.title": "Sprache",
   "api.language.text": "Schicke `Accept-Language` (`de` oder `en`), wo ein Endpunkt es aufführt; Namen eingebauter Kategorien und Rollen richten sich danach. Feldnamen, Codes und Problemdetails bleiben englisch.",
   "api.versions.title": "Versionen",
-  "api.versions.text": "Der Pfad beginnt mit der Hauptversion, `/v1/` oder `/v2/`. Hat ein Dienst einen v1- und einen v2-Vertrag, stehen beide nebeneinander, bis sie zusammengeführt sind.",
+  "api.versions.text": "Jeder Dienst hat eine Version. Seine Pfade beginnen mit `/v1/`.",
   "api.example": "Beispiel mit erfundenen Werten:",
   "api.services": "Dienste",
   "api.endpoints": "Endpunkte",
