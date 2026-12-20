@@ -553,7 +553,7 @@
   "api.language.title": "Language",
   "api.language.text": "Send `Accept-Language` (`de` or `en`) where an endpoint lists it; names of built-in categories and roles follow it. Field names, codes and problem details stay in English.",
   "api.versions.title": "Versions",
-  "api.versions.text": "The path starts with the major version, `/v1/` or `/v2/`. Where a service has a v1 and a v2 contract, both are listed side by side until they are consolidated.",
+  "api.versions.text": "Each service has one version. Its paths start with `/v1/`.",
   "api.example": "Example with synthetic values:",
   "api.services": "Services",
   "api.endpoints": "endpoints",
