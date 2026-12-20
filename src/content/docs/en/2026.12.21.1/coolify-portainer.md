@@ -20,7 +20,7 @@ If you already run Coolify or Portainer, deploy Not Another Business System from
 
 The first service, `nabs-init`, is built from the repository on the first deploy (about a minute). It runs once before every start: the first time it generates all passwords and keys and keeps them in the volume `nabs-state`, later it only checks them. It has no network and no access to Docker.
 
-Measured on a test machine with 4 cores and 16 GiB: the first deploy was healthy after about 3.5 minutes; all containers together used about 1.9 GiB of memory after the first sign-in.
+Measured on a test machine with 4 cores and 16 GiB: the first deploy was healthy after 2 to 4 minutes; all containers together used about 0.9 GiB of memory after the first sign-in.
 
 ## Variables
 
@@ -54,7 +54,9 @@ Only the proxy publishes ports; ports 80 and 443 stay free. Your DNS must point 
 
 ## First sign-in
 
-Open `https://erp.example.com` and sign in as `admin` with `NABS_ADMIN_PASSWORD`. Keycloak may ask for a new password. Then follow the setup in the Workspace.
+Open `https://erp.example.com` and sign in as `admin` with `NABS_ADMIN_PASSWORD`. Keycloak asks for a new password right away; the first one stops working. Then follow the setup in the Workspace.
+
+`NABS_ADMIN_PASSWORD` is only this first password and is not used again. Coolify passes every variable to every container, so it is visible there; that is harmless once you have chosen a new password. Keep the variable set: every deploy needs it.
 
 ## Updates
 
@@ -81,4 +83,4 @@ To go back to an earlier release, deploy its tag and restore the backup made bef
 | The sign-in fails or loops                                         | Users must open exactly `https://NABS_HOST` (with `:NABS_PORT` if not 443). A proxy in front must pass `Host` and `X-Forwarded-Proto`. |
 | A service stays unhealthy                                          | Check its log. On the first start the databases and Keycloak take up to two minutes.                                                   |
 
-Not included with Coolify and Portainer: the operator panel, demo data and your own AI provider; the assistant uses the built-in test model. The Keycloak administration console is not published.
+The assistant is off: there is no AI model, and the Workspace says so instead of answering. Everything else works without it; search uses keywords. For your own AI provider, install with [nabsctl](../install/) for now. Also not included: the operator panel and demo data. The Keycloak administration console is not published.

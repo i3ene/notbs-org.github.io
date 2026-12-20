@@ -20,7 +20,7 @@ Wenn du schon Coolify oder Portainer betreibst, stellst du Not Another Business 
 
 Der erste Dienst, `nabs-init`, wird beim ersten Bereitstellen aus dem Repository gebaut (etwa eine Minute). Er läuft vor jedem Start einmal: Beim ersten Mal erzeugt er alle Passwörter und Schlüssel und legt sie im Volume `nabs-state` ab, danach prüft er sie nur noch. Er hat kein Netzwerk und keinen Zugriff auf Docker.
 
-Gemessen auf einer Testmaschine mit 4 Kernen und 16 GiB: Das erste Bereitstellen war nach etwa 3,5 Minuten gesund; alle Container zusammen brauchten nach der ersten Anmeldung etwa 1,9 GiB Speicher.
+Gemessen auf einer Testmaschine mit 4 Kernen und 16 GiB: Das erste Bereitstellen war nach 2 bis 4 Minuten gesund; alle Container zusammen brauchten nach der ersten Anmeldung etwa 0,9 GiB Speicher.
 
 ## Variablen
 
@@ -54,7 +54,9 @@ Nur der Proxy veröffentlicht Ports; 80 und 443 bleiben frei. Dein DNS muss `NAB
 
 ## Erste Anmeldung
 
-Öffne `https://erp.example.com` und melde dich als `admin` mit `NABS_ADMIN_PASSWORD` an. Keycloak fragt eventuell nach einem neuen Passwort. Folge dann der Einrichtung im Workspace.
+Öffne `https://erp.example.com` und melde dich als `admin` mit `NABS_ADMIN_PASSWORD` an. Keycloak fragt sofort nach einem neuen Passwort; das erste gilt danach nicht mehr. Folge dann der Einrichtung im Workspace.
+
+`NABS_ADMIN_PASSWORD` ist nur dieses erste Passwort und wird danach nicht mehr genutzt. Coolify gibt jede Variable an jeden Container weiter, dort ist sie also sichtbar; das ist harmlos, sobald du ein neues Passwort gewählt hast. Lass die Variable gesetzt: Jedes Bereitstellen braucht sie.
 
 ## Updates
 
@@ -81,4 +83,4 @@ Um zu einem früheren Release zurückzukehren, stellst du dessen Tag bereit und 
 | Die Anmeldung schlägt fehl oder dreht sich im Kreis                            | Nutzer müssen genau `https://NABS_HOST` öffnen (mit `:NABS_PORT`, wenn nicht 443). Ein Proxy davor muss `Host` und `X-Forwarded-Proto` weitergeben. |
 | Ein Dienst wird nicht gesund                                                   | Prüfe sein Log. Beim ersten Start brauchen die Datenbanken und Keycloak bis zu zwei Minuten.                                                        |
 
-Mit Coolify und Portainer nicht enthalten: das Betriebspanel, Demodaten und ein eigener KI-Anbieter; der Assistent nutzt das eingebaute Testmodell. Die Keycloak-Administrationskonsole wird nicht veröffentlicht.
+Der Assistent ist aus: Es gibt kein KI-Modell, und der Workspace sagt das, statt zu antworten. Alles andere funktioniert ohne ihn; die Suche arbeitet mit Stichworten. Für einen eigenen KI-Anbieter installierst du vorerst mit [nabsctl](../install/). Außerdem nicht enthalten: das Betriebspanel und Demodaten. Die Keycloak-Administrationskonsole wird nicht veröffentlicht.
