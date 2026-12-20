@@ -11,14 +11,14 @@ order: 11
 
 If you already run Coolify or Portainer, deploy Not Another Business System from the [platform repository](https://github.com/notbs-org/platform). Nothing else needs to be installed on the server. [nabsctl](../install/) stays the recommended way: only it offers one-command backups, guided updates, demo data and the operator panel.
 
-| Setting      | Value                                                                   |
-| ------------ | ----------------------------------------------------------------------- |
-| Repository   | `https://github.com/notbs-org/platform`                                 |
-| Reference    | A release tag, such as `2026.12.21.1`                                   |
-| Compose file | `deploy/compose.yaml`                                                   |
-| Server       | Linux x86-64, Docker Engine 24 or newer, 8 GiB RAM, 2 cores, 20 GB disk |
+| Setting      | Value                                                                    |
+| ------------ | ------------------------------------------------------------------------ |
+| Repository   | `https://github.com/notbs-org/platform`                                  |
+| Reference    | The newest [release tag](https://github.com/notbs-org/platform/releases) |
+| Compose file | `deploy/compose.yaml`                                                    |
+| Server       | Linux x86-64, Docker Engine 24 or newer, 8 GiB RAM, 2 cores, 20 GB disk  |
 
-The first service, `nabs-init`, is built from the repository on the first deploy (about a minute). It runs once before every start: the first time it generates all passwords and keys and keeps them in the volume `nabs-state`, later it only checks them. It has no network and no access to Docker.
+The first service, `nabs-init`, is a prebuilt image pinned in the release, like all others: nothing is built on your server. It runs once before every start: the first time it generates all passwords and keys and keeps them in the volume `nabs-state`, later it only checks them. It has no network and no access to Docker.
 
 Measured on a test machine with 4 cores and 16 GiB: the first deploy was healthy after 2 to 4 minutes; all containers together used about 0.9 GiB of memory after the first sign-in.
 

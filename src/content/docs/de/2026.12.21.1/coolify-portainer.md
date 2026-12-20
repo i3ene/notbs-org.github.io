@@ -14,11 +14,11 @@ Wenn du schon Coolify oder Portainer betreibst, stellst du Not Another Business 
 | Einstellung   | Wert                                                                          |
 | ------------- | ----------------------------------------------------------------------------- |
 | Repository    | `https://github.com/notbs-org/platform`                                       |
-| Referenz      | Ein Release-Tag, zum Beispiel `2026.12.21.1`                                  |
+| Referenz      | Das neueste [Release-Tag](https://github.com/notbs-org/platform/releases)     |
 | Compose-Datei | `deploy/compose.yaml`                                                         |
 | Server        | Linux x86-64, Docker Engine 24 oder neuer, 8 GiB RAM, 2 Kerne, 20 GB Speicher |
 
-Der erste Dienst, `nabs-init`, wird beim ersten Bereitstellen aus dem Repository gebaut (etwa eine Minute). Er läuft vor jedem Start einmal: Beim ersten Mal erzeugt er alle Passwörter und Schlüssel und legt sie im Volume `nabs-state` ab, danach prüft er sie nur noch. Er hat kein Netzwerk und keinen Zugriff auf Docker.
+Der erste Dienst, `nabs-init`, ist wie alle anderen ein fertiges, im Release festgelegtes Image: Auf deinem Server wird nichts gebaut. Er läuft vor jedem Start einmal: Beim ersten Mal erzeugt er alle Passwörter und Schlüssel und legt sie im Volume `nabs-state` ab, danach prüft er sie nur noch. Er hat kein Netzwerk und keinen Zugriff auf Docker.
 
 Gemessen auf einer Testmaschine mit 4 Kernen und 16 GiB: Das erste Bereitstellen war nach 2 bis 4 Minuten gesund; alle Container zusammen brauchten nach der ersten Anmeldung etwa 0,9 GiB Speicher.
 
