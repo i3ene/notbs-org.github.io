@@ -5,3 +5,4 @@ package-lock.json
 LICENSE
 public/brand/*.svg
 public/brand/tokens.css
+src/api/contracts.json

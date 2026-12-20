@@ -3,6 +3,8 @@ import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import { render } from "astro:content";
 import { audiences, guidePath, latest, type handbookPaths } from "../docs";
 import { path, translate } from "../site";
+import { apiPath } from "../api";
+import "../docs.css";
 
 type Props = Awaited<ReturnType<typeof handbookPaths>>[number]["props"];
 const { locale, version, versions, entry, guides } = Astro.props;
@@ -32,6 +34,7 @@ const sidebar = [
       link: guidePath("de", version, slug),
     })),
   })),
+  { label: t("api.title"), link: apiPath("de") },
   { label: t("nav.roadmap"), link: path("de", "roadmap") },
 ];
 const searchTitle = entry?.data.slug === "install" ? t("seo.install") : title;
@@ -109,22 +112,6 @@ const head = [
   )}
 </StarlightPage>
 <style>
-  :global(:root[data-theme]) {
-    --sl-font: var(--font-ui);
-    --sl-color-text-accent: var(--accent);
-    --sl-color-text-invert: var(--on-accent);
-    --sl-color-bg-accent: var(--accent);
-    --sl-color-bg-nav: var(--nav);
-    --sl-color-bg-sidebar: var(--nav);
-    --sl-color-bg: var(--surface);
-    --sl-color-text: var(--ink);
-  }
-  :global(.site-title::before) {
-    content: "";
-    background: url("/brand/symbol.svg") no-repeat center / contain;
-    inline-size: 2rem;
-    block-size: 2rem;
-  }
   nav details {
     border-color: var(--accent);
     background: var(--accent-soft);

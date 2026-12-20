@@ -22,7 +22,7 @@ Besprechung untergegangen ist.
 ## Woran wir uns messen lassen
 
 1. **Das Produkt steht im Mittelpunkt.** Was wird für den Kunden besser, wenn wir diesen Schritt einführen?
-2. **Halte es einfach (KISS).** Bevor wir einen Arbeitsschritt automatisieren, prüfen wir, ob er ganz entfallen kann. API first: Was die Oberfläche und der Assistent können, geht über dieselbe veröffentlichte Schnittstelle – auch für deine eigenen Werkzeuge.
+2. **Halte es einfach (KISS).** Bevor wir einen Arbeitsschritt automatisieren, prüfen wir, ob er ganz entfallen kann. API first: Was die Oberfläche und der Assistent können, geht über dieselbe [veröffentlichte Schnittstelle](/docs/api/) – auch für deine eigenen Werkzeuge.
 3. **Menschen entscheiden.** Der Assistent erklärt seinen Vorschlag. Wer die Verantwortung trägt und berechtigt ist, bestätigt die Änderung.
 4. **Einmal erfassen. Überall nutzen.** Ein geänderter Liefertermin gehört zur Bestellung. Montage und Vertrieb sollen ihn dort sehen, wo sie ihn brauchen.
 5. **Routine abgeben.** Die Software kann Termine abgleichen. Wir kümmern uns um die Ausnahme.
