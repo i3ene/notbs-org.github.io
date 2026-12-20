@@ -20,7 +20,7 @@ If you already run Coolify or Portainer, deploy Not Another Business System from
 
 The first service, `nabs-init`, is a prebuilt image pinned in the release, like all others: nothing is built on your server. It runs once before every start: the first time it generates all passwords and keys and keeps them in the volume `nabs-state`, later it only checks them. It has no network and no access to Docker.
 
-Measured on a test machine with 4 cores and 16 GiB: the first deploy was healthy after 2 to 4 minutes; all containers together used about 0.9 GiB of memory after the first sign-in.
+Measured on a test machine with 4 cores and 16 GiB: the first deploy was healthy after about 1.5 minutes; all containers together used about 0.9 GiB of memory after the first sign-in.
 
 ## Variables
 

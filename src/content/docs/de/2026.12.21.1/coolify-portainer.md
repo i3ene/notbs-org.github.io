@@ -20,7 +20,7 @@ Wenn du schon Coolify oder Portainer betreibst, stellst du Not Another Business 
 
 Der erste Dienst, `nabs-init`, ist wie alle anderen ein fertiges, im Release festgelegtes Image: Auf deinem Server wird nichts gebaut. Er läuft vor jedem Start einmal: Beim ersten Mal erzeugt er alle Passwörter und Schlüssel und legt sie im Volume `nabs-state` ab, danach prüft er sie nur noch. Er hat kein Netzwerk und keinen Zugriff auf Docker.
 
-Gemessen auf einer Testmaschine mit 4 Kernen und 16 GiB: Das erste Bereitstellen war nach 2 bis 4 Minuten gesund; alle Container zusammen brauchten nach der ersten Anmeldung etwa 0,9 GiB Speicher.
+Gemessen auf einer Testmaschine mit 4 Kernen und 16 GiB: Das erste Bereitstellen war nach etwa 1,5 Minuten gesund; alle Container zusammen brauchten nach der ersten Anmeldung etwa 0,9 GiB Speicher.
 
 ## Variablen
 
