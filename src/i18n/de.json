@@ -622,5 +622,12 @@
   "tour.bom-structure.alt": "Freigegebene Revision NM-PACKER/A, Referenz für Verpackungsstationen: Materialkosten, Kaufteile, Baugruppen, Teile ohne Lieferant und nicht auf Lager und die Struktur als Baum mit Antriebsmodul, Getriebe, Motor, Lager, Sensor, Aderendhülsen und Kabel, mit Einzelpreisen und Kosten je Stück.",
   "tour.api.title": "API-Zugänge",
   "tour.api.text": "Ein Administrator legt für ein anderes System einen Zugang mit Namen und Rollen an. Alles, was das System tut, steht unter diesem Namen im Verlauf. Benutzer und Rollen verwaltet ein API-Zugang nie.",
-  "tour.api.alt": "Seite API-Zugänge: ein Zugang CAD-Import mit Client-ID und der Rolle CAD import sowie ein Formular für einen neuen Zugang mit Name und Rollen."
+  "tour.api.alt": "Seite API-Zugänge: ein Zugang CAD-Import mit Client-ID und der Rolle CAD import sowie ein Formular für einen neuen Zugang mit Name und Rollen.",
+  "contributors.title": "Contributors",
+  "contributors.stars": "Sterne auf GitHub",
+  "contributors.onGithub": "auf GitHub",
+  "contributors.intro": "Not Another Business System entsteht offen auf GitHub. Alle hier haben Code, Wissen aus dem Betrieb oder Unterstützung beigetragen. Du kannst als Nächstes dazukommen.",
+  "contributors.join": "Erste Aufgabe finden",
+  "contributors.repo": "Code auf GitHub",
+  "contributors.starCount": "Sterne"
 }
