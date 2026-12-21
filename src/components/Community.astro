@@ -1,0 +1,70 @@
+---
+// Star count and contributors from scripts/community.mjs (refreshed at build time).
+import community from "../community.json";
+import { path, repo, translate, type Locale } from "../site";
+const { locale, mode } = Astro.props as {
+  locale: Locale;
+  mode: "full" | "line";
+};
+const t = (key: string) => translate(locale, key);
+const { stars, people } = community;
+const shown = mode === "line" ? people.slice(0, 6) : people;
+const number = stars.toLocaleString(locale);
+---
+
+{mode === "full" ? (
+  <section class="panel" id="contributors" aria-labelledby="contributors-title">
+    <h2 id="contributors-title">{t("contributors.title")}</h2>
+    <p class="community-stars">
+      <a href={repo}>
+        <strong>
+          <span aria-hidden="true">★ </span>
+          {number}
+        </strong>
+        <span>{t("contributors.stars")}</span>
+      </a>
+    </p>
+    <p>{t("contributors.intro")}</p>
+    {people.length > 0 && (
+      <ul class="avatars" aria-label={t("contributors.title")}>
+        {shown.map(({ login, avatar }) => (
+          <li>
+            <a href={`https://github.com/${login}`} title={login}>
+              <img
+                src={avatar}
+                width="48"
+                height="48"
+                alt={login}
+                loading="lazy"
+              />
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+    <div class="buttons">
+      <a href="#opportunities">{t("contributors.join")} →</a>
+      <a href={repo}>{t("contributors.repo")} ↗</a>
+    </div>
+  </section>
+) : (
+  <p class="community-line">
+    {shown.length > 0 && (
+      <span class="avatars small" aria-hidden="true">
+        {shown.map(({ avatar }) => (
+          <img src={avatar} width="28" height="28" alt="" loading="lazy" />
+        ))}
+      </span>
+    )}
+    <a href={repo} aria-label={`${number} ${t("contributors.stars")}`}>
+      <span aria-hidden="true">★ </span>
+      {number} {t("contributors.onGithub")}
+    </a>
+    <span aria-hidden="true">·</span>
+    <a href={`${path(locale, "contribute")}#contributors`}>
+      {people.length} {t("contributors.title")}
+    </a>
+    <span aria-hidden="true">·</span>
+    <a href={path(locale, "contribute")}>{t("nav.contribute")} →</a>
+  </p>
+)}

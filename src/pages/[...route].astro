@@ -3,6 +3,7 @@ import workshop from "../assets/workshop.webp";
 import Layout from "../components/Layout.astro";
 import ProjectData from "../components/ProjectData.astro";
 import ContributorWall from "../components/ContributorWall.astro";
+import Community from "../components/Community.astro";
 import Article from "../components/Article.astro";
 import AnswerFirst from "../components/AnswerFirst.astro";
 import LiveDemo from "../components/LiveDemo.astro";
@@ -651,6 +652,7 @@ const knowledge = {
     )}
     {page === "contribute" && (
       <>
+        <Community {locale} mode="full" />
         <section class="panel" aria-labelledby="find-role">
           <h2 id="find-role">{t("founding.areas")}</h2>
           <p>{t("founding.note")}</p>
@@ -772,5 +774,6 @@ const knowledge = {
         </p>
       </section>
     )}
+    {home && <Community {locale} mode="line" />}
   </Layout>
 )}
