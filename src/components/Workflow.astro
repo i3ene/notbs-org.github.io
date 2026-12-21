@@ -1,15 +1,19 @@
 ---
 import { Picture } from "astro:assets";
 import { translate, type Locale } from "../site";
-import search from "../assets/screens/de-search.jpg";
-import products from "../assets/screens/de-products.jpg";
-import motor from "../assets/screens/de-motor.jpg";
+import search from "../assets/screens/walk-search.webp";
+import products from "../assets/screens/walk-articles.webp";
+import motor from "../assets/screens/walk-motor.webp";
+import searchDe from "../assets/screens/de/walk-search.webp";
+import productsDe from "../assets/screens/de/walk-articles.webp";
+import motorDe from "../assets/screens/de/walk-motor.webp";
 const { locale } = Astro.props as { locale: Locale };
 const t = (key: string) => translate(locale, "walk." + key);
+const de = locale === "de";
 const screens = [
-  { key: "search", image: search },
-  { key: "products", image: products },
-  { key: "motor", image: motor },
+  { key: "search", image: de ? searchDe : search },
+  { key: "products", image: de ? productsDe : products },
+  { key: "motor", image: de ? motorDe : motor },
 ];
 ---
 

@@ -1,79 +1,70 @@
 ---
 import { Picture } from "astro:assets";
-import type { ImageOutputFormat } from "astro";
+import type { ImageMetadata, ImageOutputFormat } from "astro";
 import { path, translate, type Locale } from "../site";
-import assistant from "../assets/screens/assistant.webp";
-import assistantDark from "../assets/screens/assistant-dark.webp";
-import quotation from "../assets/screens/quotation.webp";
-import quotationDark from "../assets/screens/quotation-dark.webp";
-import purchaseOrder from "../assets/screens/purchase-order.webp";
-import reorder from "../assets/screens/reorder.webp";
-import roles from "../assets/screens/roles.webp";
-import users from "../assets/screens/users.webp";
-import mail from "../assets/screens/mail.webp";
-import system from "../assets/screens/system.webp";
-import version from "../assets/screens/version.webp";
-import phone from "../assets/screens/phone.webp";
-import orderBoard from "../assets/screens/order-board.webp";
-import orderFile from "../assets/screens/order-file.webp";
-import assistantDe from "../assets/screens/de/assistant.webp";
-import assistantDarkDe from "../assets/screens/de/assistant-dark.webp";
-import quotationDe from "../assets/screens/de/quotation.webp";
-import quotationDarkDe from "../assets/screens/de/quotation-dark.webp";
-import purchaseOrderDe from "../assets/screens/de/purchase-order.webp";
-import reorderDe from "../assets/screens/de/reorder.webp";
-import rolesDe from "../assets/screens/de/roles.webp";
-import usersDe from "../assets/screens/de/users.webp";
-import mailDe from "../assets/screens/de/mail.webp";
-import systemDe from "../assets/screens/de/system.webp";
-import versionDe from "../assets/screens/de/version.webp";
-import phoneDe from "../assets/screens/de/phone.webp";
-import orderBoardDe from "../assets/screens/de/order-board.webp";
-import orderFileDe from "../assets/screens/de/order-file.webp";
 
 interface Props {
   locale: Locale;
-  /** The home page shows a selection; the Demos page shows every screen. */
+  /** The home page shows the slides; the Demos page adds every other screen. */
   full?: boolean;
 }
 const { locale, full = false } = Astro.props;
 const t = (key: string) => translate(locale, `tour.${key}`);
 const formats: ImageOutputFormat[] = ["avif", "webp"];
-const de = locale === "de";
+
 /** German pages show the German Workspace; English pages the English one. */
-const screens = {
-  assistant: de ? assistantDe : assistant,
-  assistantDark: de ? assistantDarkDe : assistantDark,
-  quotation: de ? quotationDe : quotation,
-  quotationDark: de ? quotationDarkDe : quotationDark,
-  purchaseOrder: de ? purchaseOrderDe : purchaseOrder,
-  reorder: de ? reorderDe : reorder,
-  roles: de ? rolesDe : roles,
-  users: de ? usersDe : users,
-  mail: de ? mailDe : mail,
-  system: de ? systemDe : system,
-  version: de ? versionDe : version,
-  phone: de ? phoneDe : phone,
-  orderBoard: de ? orderBoardDe : orderBoard,
-  orderFile: de ? orderFileDe : orderFile,
-};
+const english = import.meta.glob<{ default: ImageMetadata }>(
+  "../assets/screens/*.webp",
+  { eager: true },
+);
+const german = import.meta.glob<{ default: ImageMetadata }>(
+  "../assets/screens/de/*.webp",
+  { eager: true },
+);
+function screen(name: string) {
+  const found =
+    locale === "de"
+      ? german[`../assets/screens/de/${name}.webp`]
+      : english[`../assets/screens/${name}.webp`];
+  if (!found) throw Error(`Missing screenshot ${locale}/${name}`);
+  return found.default;
+}
+
+const slides = [
+  ["search", "search"],
+  ["flow", "order-flow"],
+  ["file", "order-file"],
+  ["partner", "partner-file"],
+  ["mail", "mail-assign"],
+  ["bom", "bom-analysis"],
+  ["shelves", "shelves"],
+  ["import", "bom-import"],
+  ["today", "today"],
+].map(([key, name]) => ({
+  key: key!,
+  image: screen(name!),
+  dark: screen(`${name}-dark`),
+}));
 const cards = [
-  { key: "order-board", image: screens.orderBoard },
-  { key: "order-file", image: screens.orderFile },
-  { key: "quotation", image: screens.quotation, dark: screens.quotationDark },
-  { key: "purchase-order", image: screens.purchaseOrder },
-  { key: "reorder", image: screens.reorder },
-  { key: "phone", image: screens.phone, narrow: true },
-  ...(full
-    ? [
-        { key: "roles", image: screens.roles },
-        { key: "system", image: screens.system },
-        { key: "users", image: screens.users },
-        { key: "mail", image: screens.mail },
-        { key: "version", image: screens.version },
-      ]
-    : []),
+  {
+    key: "quotation",
+    image: screen("quotation"),
+    dark: screen("quotation-dark"),
+  },
+  { key: "purchase-order", image: screen("purchase-order") },
+  { key: "reorder", image: screen("reorder") },
+  { key: "bom-structure", image: screen("bom-structure") },
+  { key: "api", image: screen("api-access") },
+  { key: "phone", image: screen("phone"), narrow: true },
+  { key: "roles", image: screen("roles") },
+  { key: "system", image: screen("system") },
+  { key: "users", image: screen("users") },
+  { key: "mail", image: screen("mail") },
+  { key: "version", image: screen("version") },
 ];
+const assistant = screen("assistant");
+const assistantDark = screen("assistant-dark");
+const count = (n: number) => `${n} / ${slides.length}`;
 ---
 
 <section
@@ -92,9 +83,9 @@ const cards = [
     </ul>
   </div>
   <figure class="tour-hero">
-    <a href={screens.assistant.src} class="shot themed">
+    <a href={assistant.src} class="shot themed">
       <Picture
-        src={screens.assistant}
+        src={assistant}
         {formats}
         widths={[640, 1280, 1920]}
         sizes="(min-width: 76rem) 70rem, 92vw"
@@ -102,7 +93,7 @@ const cards = [
         class="light-only"
       />
       <Picture
-        src={screens.assistantDark}
+        src={assistantDark}
         {formats}
         widths={[640, 1280, 1920]}
         sizes="(min-width: 76rem) 70rem, 92vw"
@@ -113,39 +104,140 @@ const cards = [
     </a>
     <figcaption>{t("assistant")}</figcaption>
   </figure>
-  <h3 class="tour-subtitle">{t("cards")}</h3>
-  <ul class="tour-grid">
-    {cards.map(({ key, image, dark, narrow }) => (
-      <li class:list={["reveal", { narrow }]}>
-        <a
-          href={image.src}
-          class:list={["shot", { themed: dark }]}
-          aria-label={`${t(`${key}.title`)}: ${t("open")}`}
+
+  <div
+    class="slides"
+    role="region"
+    aria-roledescription={t("carousel")}
+    aria-labelledby="tour-slides-title"
+    data-slides
+  >
+    <div class="slides-head">
+      <div>
+        <h3 id="tour-slides-title">{t("slides")}</h3>
+        <p>{t("slides.intro")}</p>
+      </div>
+      <div class="slides-nav" data-nav hidden>
+        <button
+          type="button"
+          data-step="-1"
+          aria-controls="tour-track"
+          aria-label={t("prev")}
         >
-          <Picture
-            src={image}
-            {formats}
-            widths={narrow ? [390, 780] : [640, 1280]}
-            sizes={narrow ? "12rem" : "(min-width: 60rem) 34rem, 92vw"}
-            alt={t(`${key}.alt`)}
-            class:list={{ "light-only": dark }}
-          />
-          {dark && (
+          <span aria-hidden="true">←</span>
+        </button>
+        <span class="slides-count" aria-live="polite" data-count>
+          {count(1)}
+        </span>
+        <button
+          type="button"
+          data-step="1"
+          aria-controls="tour-track"
+          aria-label={t("next")}
+        >
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+    <ol
+      class="track"
+      id="tour-track"
+      tabindex="0"
+      aria-label={`${t("slides")} · ${t("keys")}`}
+    >
+      {slides.map(({ key, image, dark }, i) => (
+        <li
+          class="slide"
+          id={`tour-${key}`}
+          aria-roledescription={t("slide")}
+          aria-label={`${count(i + 1)}: ${t(`slide.${key}.title`)}`}
+        >
+          <a
+            href={image.src}
+            class="shot themed"
+            tabindex="-1"
+            aria-label={`${t(`slide.${key}.title`)}: ${t("open")}`}
+          >
+            <Picture
+              src={image}
+              {formats}
+              widths={[640, 1280, 1920]}
+              sizes="(min-width: 76rem) 46rem, 92vw"
+              alt={t(`slide.${key}.alt`)}
+              class="light-only"
+              loading={i === 0 ? "eager" : "lazy"}
+            />
             <Picture
               src={dark}
               {formats}
-              widths={[640, 1280]}
-              sizes="(min-width: 60rem) 34rem, 92vw"
-              alt={t(`${key}.alt`)}
+              widths={[640, 1280, 1920]}
+              sizes="(min-width: 76rem) 46rem, 92vw"
+              alt={t(`slide.${key}.alt`)}
               class="dark-only"
+              loading="lazy"
             />
-          )}
-        </a>
-        <h4>{t(`${key}.title`)}</h4>
-        <p>{t(`${key}.text`)}</p>
-      </li>
-    ))}
-  </ul>
+          </a>
+          <div class="slide-text">
+            <p class="slide-number" aria-hidden="true">
+              {String(i + 1).padStart(2, "0")}
+            </p>
+            <h4>{t(`slide.${key}.title`)}</h4>
+            <p>{t(`slide.${key}.text`)}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <nav class="slides-index" aria-label={t("slides.index")}>
+      <ol>
+        {slides.map(({ key }, i) => (
+          <li>
+            <a href={`#tour-${key}`} data-index={i}>
+              <span class="sr-only">{count(i + 1)}: </span>
+              {t(`slide.${key}.title`)}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  </div>
+
+  {full && (
+    <>
+      <h3 class="tour-subtitle">{t("cards")}</h3>
+      <ul class="tour-grid">
+        {cards.map(({ key, image, dark, narrow }) => (
+          <li class:list={["reveal", { narrow }]}>
+            <a
+              href={image.src}
+              class:list={["shot", { themed: dark }]}
+              aria-label={`${t(`${key}.title`)}: ${t("open")}`}
+            >
+              <Picture
+                src={image}
+                {formats}
+                widths={narrow ? [390, 780] : [640, 1280]}
+                sizes={narrow ? "12rem" : "(min-width: 60rem) 34rem, 92vw"}
+                alt={t(`${key}.alt`)}
+                class:list={{ "light-only": dark }}
+              />
+              {dark && (
+                <Picture
+                  src={dark}
+                  {formats}
+                  widths={[640, 1280]}
+                  sizes="(min-width: 60rem) 34rem, 92vw"
+                  alt={t(`${key}.alt`)}
+                  class="dark-only"
+                />
+              )}
+            </a>
+            <h4>{t(`${key}.title`)}</h4>
+            <p>{t(`${key}.text`)}</p>
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
   <p class="section-note">
     {t("note")}
     {!full && (
@@ -156,6 +248,69 @@ const cards = [
     )}
   </p>
 </section>
+
+<script>
+  // A native horizontal scroller with scroll snap. The buttons and the arrow
+  // keys move one slide; without JavaScript the track still scrolls.
+  for (const root of document.querySelectorAll<HTMLElement>("[data-slides]")) {
+    const track = root.querySelector<HTMLOListElement>(".track")!;
+    const slides = [...track.children] as HTMLElement[];
+    const nav = root.querySelector<HTMLElement>("[data-nav]")!;
+    const counter = root.querySelector<HTMLElement>("[data-count]")!;
+    const [prev, next] = nav.querySelectorAll<HTMLButtonElement>("button");
+    const links = root.querySelectorAll<HTMLAnchorElement>("[data-index]");
+    const smooth = matchMedia("(prefers-reduced-motion: no-preference)");
+    let current = 0;
+    const show = (index: number) => {
+      current = index;
+      counter.textContent = `${index + 1} / ${slides.length}`;
+      prev!.disabled = index === 0;
+      next!.disabled = index === slides.length - 1;
+      links.forEach((link, i) =>
+        i === index
+          ? link.setAttribute("aria-current", "true")
+          : link.removeAttribute("aria-current"),
+      );
+    };
+    const go = (index: number) => {
+      const target = slides[Math.max(0, Math.min(slides.length - 1, index))]!;
+      track.scrollTo({
+        left: target.offsetLeft,
+        behavior: smooth.matches ? "smooth" : "auto",
+      });
+    };
+    track.addEventListener(
+      "scroll",
+      () => {
+        const offsets = slides.map((slide) =>
+          Math.abs(slide.offsetLeft - track.scrollLeft),
+        );
+        const index = offsets.indexOf(Math.min(...offsets));
+        if (index !== current) show(index);
+      },
+      { passive: true },
+    );
+    for (const button of [prev!, next!])
+      button.addEventListener("click", () =>
+        go(current + Number(button.dataset["step"])),
+      );
+    track.addEventListener("keydown", (event) => {
+      const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+      const edge = { Home: 0, End: slides.length - 1 }[event.key];
+      if (step === undefined && edge === undefined) return;
+      event.preventDefault();
+      go(edge ?? current + step!);
+    });
+    for (const link of links)
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        go(Number(link.dataset["index"]));
+        track.focus({ preventScroll: true });
+      });
+    nav.hidden = false;
+    show(0);
+  }
+</script>
 
 <style>
   .tour {
@@ -197,6 +352,124 @@ const cards = [
   }
   .tour-hero figcaption {
     margin-block-start: 0.6rem;
+  }
+  .slides {
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+  }
+  .slides-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+  }
+  .slides-head h3 {
+    margin: 0.5rem 0 0.25rem;
+    font-size: 1.25rem;
+  }
+  .slides-head p {
+    margin: 0;
+    color: var(--muted);
+    max-width: 62ch;
+  }
+  .slides-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .slides-nav[hidden] {
+    display: none;
+  }
+  .slides-nav button {
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border: 1px solid var(--edge);
+    border-radius: 999px;
+    background: var(--surface, var(--bg));
+    color: var(--ink);
+    font: inherit;
+    font-size: 1.15rem;
+    cursor: pointer;
+  }
+  .slides-nav button:hover:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .slides-nav button:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  .slides-count {
+    min-inline-size: 3.5rem;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+  }
+  .track {
+    position: relative;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 100%;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0 0 1rem;
+    list-style: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+  }
+  .slide {
+    display: grid;
+    grid-template-columns: minmax(0, 1.9fr) minmax(16rem, 1fr);
+    align-items: center;
+    gap: 1.5rem 2rem;
+    scroll-snap-align: start;
+    min-width: 0;
+  }
+  .slide-number {
+    margin: 0;
+    font-weight: 700;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .slide-text h4 {
+    margin: 0.25rem 0 0.5rem;
+    font-size: 1.2rem;
+  }
+  .slide-text p:last-child {
+    margin: 0;
+  }
+  .slides-index ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .slides-index a {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border: 1px solid var(--edge);
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 0.9rem;
+    text-decoration: none;
+  }
+  .slides-index a[aria-current="true"] {
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  @media (max-width: 56rem) {
+    .slide {
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+      align-items: start;
+    }
   }
   .tour-subtitle {
     margin: 0.5rem 0 0;
