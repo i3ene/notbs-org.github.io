@@ -8,7 +8,7 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    - cron: "37 4 * * *"
+    - cron: "17 */6 * * *"
 permissions:
   contents: read
 concurrency:
@@ -27,6 +27,16 @@ jobs:
       - run: npm run verify
       - if: github.event_name == 'pull_request' || github.ref != 'refs/heads/main'
         run: GITHUB_SNAPSHOT=tests/fixtures/github.json npm run build && npm run links
+      # The last good GitHub data: the refreshes below keep it when GitHub does not answer.
+      - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            .cache/github.json
+            src/community.json
+            public/community
+          key: github-data-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: github-data-
       - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: npm run github:refresh
         env:

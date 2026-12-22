@@ -7,7 +7,7 @@ const { locale, mode } = Astro.props as {
   mode: "full" | "line";
 };
 const t = (key: string) => translate(locale, key);
-const { stars, people } = community;
+const { stars, people, updated } = community;
 const shown = mode === "line" ? people.slice(0, 6) : people;
 const number = stars.toLocaleString(locale);
 ---
@@ -42,6 +42,17 @@ const number = stars.toLocaleString(locale);
         ))}
       </ul>
     )}
+    <p class="section-note">
+      {t("data.updated")}{" "}
+      <time datetime={updated}>
+        {new Date(updated).toLocaleString(locale, {
+          dateStyle: "medium",
+          timeStyle: "short",
+          timeZone: "UTC",
+        })}{" "}
+        UTC
+      </time>
+    </p>
     <div class="buttons">
       <a href="#opportunities">{t("contributors.join")} →</a>
       <a href={repo}>{t("contributors.repo")} ↗</a>

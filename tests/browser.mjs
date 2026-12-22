@@ -63,7 +63,7 @@ try {
           .reduce((sum, entry) => sum + entry.encodedBodySize, 0),
       );
       assert.ok(
-        transfers < 200_000,
+        transfers < 210_000,
         `Asset transfer budget exceeded at ${prefix}${route}: ${transfers}`,
       );
       if (process.env.AXE_PATH) {
@@ -149,7 +149,7 @@ try {
         );
         assert.equal(await page.locator(".work-examples article").count(), 3);
         const tour = page.locator("#product-tour");
-        assert.equal(await tour.locator(".tour-grid > li").count(), 6);
+        assert.equal(await tour.locator(".slide").count(), 9);
         assert.equal(
           await tour.locator("img:not([alt]), img[alt='']").count(),
           0,
@@ -213,9 +213,16 @@ try {
     );
     assert.equal(
       await page.locator("#product-tour .tour-grid > li").count(),
-      11,
+      8,
     );
-    assert.equal(await page.locator("video").count(), 0);
+    // The videos wait for the visitor: nothing plays or loads by itself.
+    assert.equal(await page.locator("video").count(), 7);
+    assert.equal(
+      await page
+        .locator('video[preload="none"][controls]:not([autoplay])')
+        .count(),
+      7,
+    );
     if (width === 390) {
       await page.goto(base + "/de/vision/?from=test#answer-first");
       await page.waitForURL(base + "/vision/?from=test#answer-first", {

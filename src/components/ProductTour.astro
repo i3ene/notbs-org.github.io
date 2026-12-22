@@ -32,14 +32,14 @@ function screen(name: string) {
 
 const slides = [
   ["search", "search"],
+  ["today", "today"],
+  ["calculation", "calculation"],
+  ["quotation", "quotation"],
   ["flow", "order-flow"],
   ["file", "order-file"],
   ["partner", "partner-file"],
-  ["mail", "mail-assign"],
+  ["article", "article"],
   ["bom", "bom-analysis"],
-  ["shelves", "shelves"],
-  ["import", "bom-import"],
-  ["today", "today"],
 ].map(([key, name]) => ({
   key: key!,
   image: screen(name!),
@@ -47,20 +47,17 @@ const slides = [
 }));
 const cards = [
   {
-    key: "quotation",
-    image: screen("quotation"),
-    dark: screen("quotation-dark"),
+    key: "bom-structure",
+    image: screen("bom-structure"),
+    dark: screen("bom-structure-dark"),
   },
   { key: "purchase-order", image: screen("purchase-order") },
   { key: "reorder", image: screen("reorder") },
-  { key: "bom-structure", image: screen("bom-structure") },
+  { key: "ai", image: screen("ai-programs") },
   { key: "api", image: screen("api-access") },
   { key: "phone", image: screen("phone"), narrow: true },
   { key: "roles", image: screen("roles") },
-  { key: "system", image: screen("system") },
   { key: "users", image: screen("users") },
-  { key: "mail", image: screen("mail") },
-  { key: "version", image: screen("version") },
 ];
 const assistant = screen("assistant");
 const assistantDark = screen("assistant-dark");
@@ -243,7 +240,12 @@ const count = (n: number) => `${n} / ${slides.length}`;
     {!full && (
       <>
         {" "}
-        <a href={`${path(locale, "demos")}#product-tour`}>{t("more")} →</a>
+        <a href={`${path(locale, "demos")}#product-tour`}>
+          {t("more")} →
+        </a> ·{" "}
+        <a href={`${path(locale, "demos")}#videos`}>
+          {translate(locale, "videos.link")} →
+        </a>
       </>
     )}
   </p>
