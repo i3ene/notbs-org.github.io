@@ -1,0 +1,318 @@
+<!doctype html>
+<meta charset="utf-8" />
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+  }
+  body {
+    position: relative;
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+    background: #142131;
+    color: #f4f8fc;
+    font-family: Inter, system-ui, sans-serif;
+  }
+  #window {
+    position: absolute;
+    overflow: hidden;
+    background: #fff;
+  }
+  #camera {
+    position: absolute;
+    transform-origin: 0 0;
+    left: 0;
+    top: 0;
+  }
+  #screen {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  #mark {
+    position: absolute;
+    border: 3px solid #d9822b;
+    border-radius: 10px;
+    box-shadow: 0 0 0 5px rgb(217 130 43 / 0.22);
+  }
+  #pointer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform-origin: 0 0;
+  }
+  #pointer svg {
+    display: block;
+    filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.35));
+  }
+  #ring {
+    position: absolute;
+    width: 52px;
+    height: 52px;
+    margin: -26px;
+    border-radius: 50%;
+    background: rgb(217 130 43 / 0.45);
+  }
+  #file {
+    position: absolute;
+    left: 16px;
+    top: 22px;
+    padding: 8px 12px;
+    border: 1px solid #dde3ea;
+    border-radius: 8px;
+    background: #fff;
+    color: #182230;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 6px 18px rgb(0 0 0 / 0.25);
+  }
+  #caption {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  #brand {
+    position: absolute;
+  }
+  #card {
+    position: absolute;
+    inset: 0;
+    background: #142131;
+    overflow: hidden;
+  }
+  #card .logo {
+    display: block;
+  }
+  #card h1 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+  #card p {
+    color: #c3d2e0;
+    line-height: 1.4;
+  }
+  #card .preview {
+    position: absolute;
+    border-radius: 18px;
+    box-shadow: 0 30px 80px rgb(0 0 0 / 0.5);
+  }
+  #card .url {
+    color: #8ae0da;
+    font-weight: 700;
+  }
+
+  body.wide #window {
+    left: 96px;
+    top: 24px;
+    width: 1728px;
+    height: 972px;
+    border-radius: 12px;
+  }
+  body.wide #caption {
+    left: 96px;
+    right: 96px;
+    top: 996px;
+    height: 84px;
+    font-size: 34px;
+    justify-content: center;
+    text-align: center;
+  }
+  body.wide #brand {
+    display: none;
+  }
+  body.wide #card .text {
+    position: absolute;
+    left: 110px;
+    top: 0;
+    bottom: 0;
+    width: 690px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 36px;
+  }
+  body.wide #card .logo {
+    width: 430px;
+  }
+  body.wide #card h1 {
+    font-size: 72px;
+  }
+  body.wide #card p {
+    font-size: 30px;
+  }
+  body.wide #card .preview {
+    left: 880px;
+    top: 200px;
+    height: 720px;
+  }
+
+  body.tall #window {
+    left: 0;
+    top: 130px;
+    width: 1080px;
+    height: 900px;
+  }
+  body.tall #brand {
+    left: 48px;
+    top: 34px;
+    height: 62px;
+  }
+  body.tall #caption {
+    left: 48px;
+    right: 48px;
+    top: 1030px;
+    height: 320px;
+    font-size: 54px;
+    line-height: 1.25;
+  }
+  body.tall #card .text {
+    position: absolute;
+    left: 64px;
+    right: 64px;
+    top: 90px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  body.tall #card .logo {
+    width: 430px;
+  }
+  body.tall #card h1 {
+    font-size: 82px;
+  }
+  body.tall #card p {
+    font-size: 38px;
+  }
+  body.tall #card .preview {
+    left: 64px;
+    top: 690px;
+    height: 760px;
+  }
+
+  body #card.end .text {
+    align-items: center;
+    text-align: center;
+    left: 80px;
+    right: 80px;
+    top: 0;
+    bottom: 0;
+    width: auto;
+    justify-content: center;
+  }
+  body #card.end .logo {
+    width: 640px;
+  }
+  body #card.end .preview {
+    display: none;
+  }
+  body #card.end .url {
+    font-size: 64px;
+  }
+</style>
+<div id="window">
+  <div id="camera">
+    <img id="screen" alt="" />
+    <div id="mark"></div>
+    <div id="ring"></div>
+    <div id="pointer">
+      <svg width="30" height="38" viewBox="0 0 15 19">
+        <path
+          d="M1 1v14.2l3.7-3.4 2.4 5.6 2.5-1.1-2.4-5.4h5z"
+          fill="#111"
+          stroke="#fff"
+          stroke-width="1.2"
+          stroke-linejoin="round"
+        />
+      </svg>
+      <div id="file"></div>
+    </div>
+  </div>
+</div>
+<img id="brand" alt="" />
+<div id="caption"></div>
+<div id="card">
+  <div class="text">
+    <img class="logo" alt="" />
+    <h1></h1>
+    <p class="url"></p>
+    <p class="note"></p>
+  </div>
+  <img class="preview" alt="" />
+</div>
+<script>
+  // Called by render.mjs once per output frame; draws one moment of the scene.
+  const $ = (selector) => document.querySelector(selector);
+  const images = new Map();
+  async function image(src) {
+    if (!images.has(src)) {
+      const picture = new Image();
+      picture.src = src;
+      await picture.decode();
+      images.clear();
+      images.set(src, picture);
+    }
+    return src;
+  }
+  function setup({ format, logo, width, height }) {
+    document.body.className = format;
+    $("#camera").style.width = `${width}px`;
+    $("#camera").style.height = `${height}px`;
+    $("#brand").src = $("#card .logo").src = logo;
+  }
+  async function draw(s) {
+    const box = $("#window").getBoundingClientRect();
+    if (s.frame && $("#screen").getAttribute("src") !== s.frame) {
+      await image(s.frame);
+      $("#screen").src = s.frame;
+      await $("#screen").decode();
+    }
+    const { scale } = s.camera;
+    $("#camera").style.transform =
+      `translate(${box.width / 2 - s.camera.x * scale}px, ${box.height / 2 - s.camera.y * scale}px) scale(${scale})`;
+    const size = 1.15 / scale;
+    $("#pointer").style.transform =
+      `translate(${s.pointer.x}px, ${s.pointer.y}px) scale(${size})`;
+    $("#ring").style.left = `${s.pointer.x}px`;
+    $("#ring").style.top = `${s.pointer.y}px`;
+    $("#ring").style.opacity = s.click === null ? 0 : 1 - s.click;
+    $("#ring").style.transform =
+      `scale(${s.click === null ? 0 : (0.4 + s.click) * size})`;
+    $("#file").style.display = s.file ? "block" : "none";
+    $("#file").textContent = s.file ?? "";
+    $("#mark").style.display = s.mark ? "block" : "none";
+    if (s.mark) {
+      const { x, y, width, height, opacity } = s.mark;
+      Object.assign($("#mark").style, {
+        left: `${x}px`,
+        top: `${y}px`,
+        width: `${width}px`,
+        height: `${height}px`,
+        opacity,
+      });
+    }
+    $("#caption").textContent = s.caption.text;
+    $("#caption").style.opacity = s.caption.opacity;
+    $("#card").style.opacity = s.card?.opacity ?? 0;
+    if (s.card) {
+      $("#card").className = s.card.kind;
+      $("#card h1").textContent = s.card.title;
+      $("#card h1").hidden = !s.card.title;
+      $("#card .url").textContent = s.card.url ?? "";
+      $("#card .url").hidden = !s.card.url;
+      $("#card .note").textContent = s.card.note;
+      if (
+        s.card.preview &&
+        $(".preview").getAttribute("src") !== s.card.preview
+      ) {
+        $(".preview").src = s.card.preview;
+        await $(".preview").decode();
+      }
+    }
+  }
+</script>

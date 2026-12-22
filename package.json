@@ -9,7 +9,7 @@
     "format": "prettier --check .",
     "lint": "node scripts/catalog.mjs",
     "verify": "npm run format && npm run lint && npm test && npm run check",
-    "test": "node --test tests/github.test.mjs tests/community.test.mjs",
+    "test": "node --test tests/github.test.mjs tests/community.test.mjs tests/videos.test.mjs",
     "github:refresh": "node scripts/github.mjs",
     "links": "python3 scripts/links.py",
     "api:refresh": "node scripts/api.mjs",

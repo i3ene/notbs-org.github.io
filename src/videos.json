@@ -1,0 +1,192 @@
+{
+  "calculation": {
+    "de": {
+      "title": "Kalkulieren und Angebot erstellen",
+      "seconds": 42,
+      "steps": [
+        "Kalkulieren geht, bevor der Kunde feststeht.",
+        "Pakete mit Material und Stunden. Rechts entsteht der Preis.",
+        "Aufschlag ändern: Preis und Marge rechnen mit.",
+        "Jetzt den Kunden wählen …",
+        "… und das Angebot erzeugen.",
+        "Der Kunde sieht Pakete, Texte und Preise. Die Kalkulation bleibt intern.",
+        "Gültigkeit setzen und ausgeben: Das Angebot bekommt seine Nummer.",
+        "Der Kunde will etwas anderes? Neue Version, gleiche Nummer.",
+        "Version 1 gilt weiter, bis du Version 2 ausgibst."
+      ]
+    },
+    "en": {
+      "title": "Calculate a job and quote it",
+      "seconds": 42,
+      "steps": [
+        "You can calculate before the customer is known.",
+        "Packages with material and hours. The price builds up on the right.",
+        "Change the markup: price and margin follow.",
+        "Now choose the customer …",
+        "… and create the offer.",
+        "The customer sees packages, texts and prices. The calculation stays internal.",
+        "Set the validity and issue it: the offer gets its number.",
+        "The customer wants a change? New version, same number.",
+        "Version 1 stays valid until you issue version 2."
+      ]
+    }
+  },
+  "files": {
+    "de": {
+      "title": "Auftragsakte und Kundenakte",
+      "seconds": 34,
+      "steps": [
+        "Die Startseite zeigt, welcher Auftrag hängt.",
+        "In der Auftragsakte steht alles zu diesem Auftrag.",
+        "Warum er hängt und was als Nächstes zu tun ist.",
+        "Die Chronik: wer hat wann was gemacht, mit Belegen.",
+        "Dasselbe gibt es für jeden Kunden. Such ihn einfach.",
+        "Kundenakte: Angebote, Aufträge, Lieferungen, Rechnungen.",
+        "Rechts stehen Umsatz und offene Posten."
+      ]
+    },
+    "en": {
+      "title": "Order file and customer file",
+      "seconds": 34,
+      "steps": [
+        "The start page shows which order is stuck.",
+        "The order file holds everything about this order.",
+        "Why it is stuck and what to do next.",
+        "The timeline: who did what and when, with the documents.",
+        "The same exists for every customer. Just search.",
+        "Customer file: quotations, orders, deliveries, invoices.",
+        "Revenue and open items are on the right."
+      ]
+    }
+  },
+  "board": {
+    "de": {
+      "title": "Auftragsdurchlauf auf dem Board",
+      "seconds": 29,
+      "steps": [
+        "Wo steht welcher Auftrag?",
+        "Jede Spalte ist eine Phase, jede Karte ein Auftrag.",
+        "Die Karte nennt Teile, Termin und was klemmt.",
+        "Ein Klick zeigt nur die gefährdeten Aufträge.",
+        "Als Liste steht der Grund daneben.",
+        "Von dort öffnest du die Auftragsakte.",
+        "Niemand schiebt Karten: Die Phase folgt aus dem, was erledigt ist."
+      ]
+    },
+    "en": {
+      "title": "Follow orders on the board",
+      "seconds": 29,
+      "steps": [
+        "Where does each order stand?",
+        "Each column is a stage, each card an order.",
+        "The card shows parts, date and what holds it up.",
+        "One click shows only the orders at risk.",
+        "The list gives the reason next to each.",
+        "Open the order file from there.",
+        "Nobody moves cards: the stage follows from what has been done."
+      ]
+    }
+  },
+  "assistant": {
+    "de": {
+      "title": "Aus einer Anfrage wird ein Angebot",
+      "seconds": 25,
+      "steps": [
+        "Eine Kundenanfrage ist als PDF gekommen.",
+        "Zieh die Datei in den Assistenten.",
+        "Er findet Kunde, Artikel und Mengen und nimmt deine Preise.",
+        "Prüfen. Noch ist kein Angebot angelegt.",
+        "Erst du übernimmst den Vorschlag.",
+        "Der Angebotsentwurf ist fertig zum Weiterbearbeiten."
+      ]
+    },
+    "en": {
+      "title": "From an inquiry to a quotation",
+      "seconds": 26,
+      "steps": [
+        "A customer sent an inquiry as a PDF.",
+        "Drop the file on the assistant.",
+        "It finds customer, articles and quantities and uses your prices.",
+        "Check it. No quotation has been created yet.",
+        "Only you apply the proposal.",
+        "The draft quotation is ready to work on."
+      ]
+    }
+  },
+  "article": {
+    "de": {
+      "title": "Artikel anlegen und taggen",
+      "seconds": 34,
+      "steps": [
+        "Ein neuer Artikel auf einer Seite.",
+        "Name eintippen, die Artikelnummer wird vorgeschlagen.",
+        "Die Klasse bringt ihre Merkmale mit.",
+        "Verkaufspreis dazu.",
+        "Mit einem Tag findest du ihn später schnell wieder.",
+        "Fertig. Über den Tag kommst du später wieder hin."
+      ]
+    },
+    "en": {
+      "title": "Create and tag an article",
+      "seconds": 35,
+      "steps": [
+        "A new article on one page.",
+        "Type the name; an article number is suggested.",
+        "The class brings its attributes along.",
+        "Add the sales price.",
+        "A tag helps you find it again later.",
+        "Done. The tag leads you back to it later."
+      ]
+    }
+  },
+  "search": {
+    "de": {
+      "title": "Eine Suche für alles",
+      "seconds": 31,
+      "steps": [
+        "Ein Feld für Kunden, Aufträge und Artikel.",
+        "Ein Name …",
+        "… eine kurze Auftragsnummer …",
+        "… ein Teil des Artikelnamens …",
+        "… oder ein Tag.",
+        "Enter öffnet den Treffer."
+      ]
+    },
+    "en": {
+      "title": "One search for everything",
+      "seconds": 26,
+      "steps": [
+        "One field for customers, orders and articles.",
+        "A name …",
+        "… a short order number …",
+        "… part of an article name …",
+        "… or a tag.",
+        "Enter opens the hit."
+      ]
+    }
+  },
+  "bom": {
+    "en": {
+      "title": "The bill of materials on the article",
+      "seconds": 23,
+      "steps": [
+        "Assemblies carry an icon. It leads to the bill of materials.",
+        "Every level as a tree, with quantity and stock.",
+        "Building three? The quantities follow.",
+        "One click opens the subassembly …",
+        "… and back up again."
+      ]
+    },
+    "de": {
+      "title": "Die Stückliste am Artikel",
+      "seconds": 22,
+      "steps": [
+        "Baugruppen tragen ein Symbol. Es führt zur Stückliste.",
+        "Alle Ebenen als Baum, mit Menge und Bestand.",
+        "Drei Stück bauen? Die Mengen rechnen mit.",
+        "Ein Klick öffnet die Baugruppe darunter …",
+        "… und wieder zurück nach oben."
+      ]
+    }
+  }
+}

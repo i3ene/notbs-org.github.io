@@ -469,10 +469,23 @@ export async function refresh(send, file = snapshotFile) {
   return snapshot;
 }
 
+/** When GitHub does not answer, the last good snapshot stays. Without one the
+ * error stands, and the site that is already published stays as it is. */
+export async function refreshOrKeep(send, file = snapshotFile) {
+  try {
+    return await refresh(send, file);
+  } catch (error) {
+    const kept = await readSnapshot(file).catch(() => null);
+    if (!kept) throw error;
+    console.warn(`GitHub data not refreshed: ${error.message}`);
+    return kept;
+  }
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const token = process.env.GITHUB_TOKEN;
   if (!token)
     throw new Error("GITHUB_TOKEN is required to refresh project data");
-  const snapshot = await refresh(request(token));
-  console.log(`Refreshed public GitHub data at ${snapshot.updated}`);
+  const { updated } = await refreshOrKeep(request(token));
+  console.log(`Public GitHub data as of ${updated}`);
 }

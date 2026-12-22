@@ -35,6 +35,21 @@ Edit both [guide collections](src/content/docs/) together. Keep `translationKey`
 
 `/docs/api/` is rendered from the OpenAPI contracts in [core](https://github.com/notbs-org/core/tree/main/contracts/openapi) (files with `preview` in the name are left out). Main builds fetch them first; pull requests use the copy in `src/api/contracts.json`. Refresh that copy with `npm run api:refresh` (`CORE_REF=<commit>` pins a revision). A contract without a page in `src/api.ts` fails the build.
 
+## Videos and screenshots
+
+Both come from a running installation with demo data, by script, so they can be taken again when the Workspace changes. Only made-up companies appear. Start one with [`nabsctl`](https://notbs.org/docs/install/) (`init --disposable`, `up --profile all`, `demo-data --users FILE`), then:
+
+```sh
+export PLAYWRIGHT_PATH=… CHROME_PATH=…   # a Playwright installation and its Chromium; ffmpeg on the PATH, the Inter font installed
+export WORKSPACE_URL=https://nabs.localhost WORKSPACE_USER=… WORKSPACE_PASSWORD_FILE=…   # an administrator
+node scripts/videos/shots.mjs                    # src/assets/screens/, German and English
+node scripts/videos/record.mjs --out /tmp/videos # one scene: --scene bom --lang de --format wide
+```
+
+[`scenes.mjs`](scripts/videos/scenes.mjs) holds one task per scene with its captions. `wide` (16:9) is for this site, `tall` (4:5) for social networks. Scenes create records: run `nabsctl reset` and `demo-data` before recording again, and record after the screenshots.
+
+For the site, copy `wide/*.mp4` and `wide/*.webp` to `public/videos/` and `videos.json` to `src/`. The website stays free of external players and downloads, so the files are in this repository. Keep them small and replace only videos whose pages have visibly changed; a test refuses files over 2 MB. The social versions are not committed.
+
 ## Publishing a handbook release
 
 Check the Platform tag's `images.lock` against the service and Workspace revisions. Append the tag to [the release list](src/docs.ts) in the same change. The undated guides are the first edition. Put new or changed pages under `{en,de}/YYYY.MM.DD.N/` with the same translation key for revisions. Unchanged pages carry forward. `/docs/` and `/de/docs/` show the newest published edition; a release after `docs/` pins it.

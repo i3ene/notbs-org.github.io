@@ -10,6 +10,7 @@ import LiveDemo from "../components/LiveDemo.astro";
 import Workflow from "../components/Workflow.astro";
 import ProductFlow from "../components/ProductFlow.astro";
 import ProductTour from "../components/ProductTour.astro";
+import Videos from "../components/Videos.astro";
 import CardIcon from "../components/CardIcon.astro";
 import { Picture } from "astro:assets";
 import { Content as ManifestDe } from "../manifest/de.md";
@@ -124,7 +125,7 @@ const heroShot = german ? orderFileHeroDe : orderFileHero;
 const boardShot = german ? orderBoardDe : orderBoard;
 const entries = page === "devlog" ? await posts(locale) : [];
 const roadmapSteps = [
-  "active",
+  "available",
   "available",
   "available",
   "available",
@@ -259,7 +260,7 @@ const knowledge = {
           <h2 id="work-title">{t("work.title")}</h2>
           <p>{t("work.intro")}</p>
           <ul class="today-list">
-            {["flow", "mail", "assistant", "board"].map((key) => (
+            {["flow", "calculation", "assistant", "board"].map((key) => (
               <li>{t(`work.today.${key}`)}</li>
             ))}
           </ul>
@@ -392,14 +393,19 @@ const knowledge = {
         </details>
         <section class="panel" aria-labelledby="faq-title">
           <h2 id="faq-title">{t("faq.title")}</h2>
-          {["home.freeUse", "faq.ai", "faq.host", "faq.demo", "faq.name"].map(
-            (key) => (
-              <details>
-                <summary>{t(key + ".question")}</summary>
-                <p>{t(key + ".answer")}</p>
-              </details>
-            ),
-          )}
+          {[
+            "home.freeUse",
+            "faq.ai",
+            "faq.mcp",
+            "faq.host",
+            "faq.demo",
+            "faq.name",
+          ].map((key) => (
+            <details>
+              <summary>{t(key + ".question")}</summary>
+              <p>{t(key + ".answer")}</p>
+            </details>
+          ))}
           <p>
             <a href={path(locale, "docs") + "install/"}>{t("seo.install")} →</a>
           </p>
@@ -443,6 +449,7 @@ const knowledge = {
     {page === "demos" && (
       <>
         <LiveDemo {locale} />
+        <Videos {locale} />
         <Workflow {locale} />
         <ProductTour {locale} full />
       </>

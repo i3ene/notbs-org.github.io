@@ -3,7 +3,12 @@ import { path, type Locale } from "./site";
 import { renamedGuides } from "./renamed";
 
 // Platform tags, oldest first. Each tag identifies one immutable images.lock.
-export const releases = ["2026.12.16.35", "2026.12.16.36", "2026.12.20.4"];
+export const releases = [
+  "2026.12.16.35",
+  "2026.12.16.36",
+  "2026.12.20.4",
+  "2026.12.22.9",
+];
 export const latest = releases[releases.length - 1]!;
 export const audiences = ["user", "admin", "developer"] as const;
 export type Guide = CollectionEntry<"guides">;

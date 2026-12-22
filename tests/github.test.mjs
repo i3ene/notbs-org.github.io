@@ -8,6 +8,7 @@ import {
   collect,
   opportunity,
   refresh,
+  refreshOrKeep,
   restPages,
   validateSnapshot,
 } from "../scripts/github.mjs";
@@ -193,6 +194,14 @@ test("empty activity is valid; a failed refresh cannot replace the last good sna
       /rate limited/,
     );
     assert.equal(await readFile(file, "utf8"), serialized);
+    const down = async () => {
+      throw new Error("unavailable");
+    };
+    assert.deepEqual(await refreshOrKeep(down, file), empty);
+    await assert.rejects(
+      refreshOrKeep(down, pathToFileURL(join(dir, "missing.json"))),
+      /unavailable/,
+    );
   } finally {
     await rm(dir, { force: true, recursive: true });
   }
